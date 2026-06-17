@@ -1,0 +1,54 @@
+# Allows for queue features
+from collections import deque
+
+
+# Initialize Queue
+q = deque()
+
+
+# Get customer name and order
+def takeInfo():
+    newOrder = input("Please enter customer Name and Order below\n")
+    q.append(newOrder)
+    print("Order successfully taken!\n")
+
+
+# View all customers waiting in queue, along with their respective orders
+def viewQueue():
+    print("\n--- Waiting Orders ---")
+    if not q:
+        print("No orders waiting.")
+    else:
+        for index, order in enumerate(q, start=1):
+            print(f"{index}. {order}")
+        print("-" * 20 + "\n")
+
+
+# Serve the customer at the front of the queue, removing their information
+def serveOrder():
+    if len(q) > 0:
+        served = q.popleft()
+        print(f"\nServed: {served}\n")
+    else:
+        print("\nNo customers waiting to be served.\n")
+
+
+# Display home/main screen
+def homeScreen():
+    while True:    
+        userChoice = input("Welcome to Source Code Coffee!\n\nPress 't' to take an order\nPress 'q' to view waiting orders\nPress 's' to serve the first customer in the queue\nPress 'x' to close the program\n")
+        if userChoice == 't':
+            takeInfo()
+        elif userChoice == 'q':
+            viewQueue()
+        elif userChoice == 's':
+            serveOrder()
+        elif userChoice == 'x':
+            print("Closing program")
+            break
+        else:
+            print("Input not valid!\n\n")
+
+
+if __name__ == '__main__':
+    homeScreen()
